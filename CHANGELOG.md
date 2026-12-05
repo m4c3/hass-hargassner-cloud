@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.5.13
+
+- Support the current Hargassner web login using email and password
+- Hide installation and development instructions in the Home Assistant Marketplace
+
 ## 0.5.12
 
 - Clean up legacy credential repair issues when removing an integration entry
