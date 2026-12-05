@@ -8,6 +8,7 @@ from datetime import timedelta
 from homeassistant.config_entries import ConfigEntry, ConfigEntryAuthFailed
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers import issue_registry as ir
+from homeassistant.helpers import update_coordinator
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, UpdateFailed
 
@@ -16,6 +17,7 @@ from .api import (
     HargassnerClient,
     HargassnerClientCredentialsError,
     HargassnerConnectionError,
+    HargassnerMaintenanceError,
 )
 from .const import (
     CONF_BASE_URL,
@@ -37,6 +39,9 @@ _LOGGER = logging.getLogger(__name__)
 _LOGGER.addFilter(RedactSecretsFilter())
 
 CLIENT_CREDENTIALS_ISSUE_URL = "https://github.com/m4c3/hass-hargassner-cloud/issues"
+_UpdateFailedUnreachable = getattr(
+    update_coordinator, "UpdateFailedUnreachable", UpdateFailed
+)
 
 
 def _create_client_credentials_issue(hass: HomeAssistant, entry: ConfigEntry) -> None:
@@ -129,6 +134,8 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry):
         except HargassnerClientCredentialsError as err:
             _create_client_credentials_issue(hass, entry)
             raise UpdateFailed(str(err)) from err
+        except HargassnerMaintenanceError as err:
+            raise _UpdateFailedUnreachable(str(err)) from err
         except HargassnerConnectionError as err:
             raise UpdateFailed(str(err)) from err
 
@@ -163,3 +170,8 @@ async def async_unload_entry(hass: HomeAssistant, entry: ConfigEntry):
     """Unload a Hargassner Cloud config entry."""
     unload_ok = await hass.config_entries.async_unload_platforms(entry, PLATFORMS)
     return unload_ok
+
+
+async def async_remove_entry(hass: HomeAssistant, entry: ConfigEntry) -> None:
+    """Remove credential issues, including legacy issues without an entry link."""
+    ir.async_delete_issue(hass, DOMAIN, f"client_credentials_{entry.entry_id}")

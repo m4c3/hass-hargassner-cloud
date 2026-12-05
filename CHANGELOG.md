@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- Clean up legacy credential repair issues when removing an integration entry
+- Log recognized Hargassner Cloud maintenance at info level on Home Assistant
+  2026.12 and later
+
 ## 0.5.11
 
 - Updated installation instructions for the Home Assistant 2026.11 Marketplace
