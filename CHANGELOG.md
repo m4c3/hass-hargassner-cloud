@@ -1,10 +1,11 @@
 # Changelog
 
-## Unreleased
+## 0.5.12
 
 - Clean up legacy credential repair issues when removing an integration entry
 - Log recognized Hargassner Cloud maintenance at info level on Home Assistant
   2026.12 and later
+- Updated the development and CI test baseline to Home Assistant 2026.12.0
 
 ## 0.5.11
 
