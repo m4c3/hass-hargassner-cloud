@@ -11,6 +11,7 @@ from aiohttp import ClientSession
 from custom_components.hargassner_cloud.api import (
     HargassnerAuthError,
     HargassnerClient,
+    HargassnerClientCredentialsError,
     HargassnerConnectionError,
 )
 from custom_components.hargassner_cloud.const import (
@@ -39,17 +40,16 @@ async def async_main() -> int:
         try:
             await client.login()
             installations = await client.get_installations()
-            print(
-                "OK: Login succeeded after automatic web-client credential discovery."
-            )
+            print("OK: Login succeeded.")
             print(f"OK: Found {len(installations)} installation(s).")
-            for number, installation in enumerate(installations, start=1):
-                print(f"- Installation {number}: {installation['name']}")
 
             client._installation = installations[0]["id"]
             widgets = await client.get_widgets()
         except HargassnerAuthError:
             print("AUTH ERROR: Login or token authorization was rejected.")
+            return 1
+        except HargassnerClientCredentialsError:
+            print("API ERROR: The web-client login format could not be determined.")
             return 1
         except HargassnerConnectionError:
             print("API ERROR: The cloud request failed or returned unexpected data.")

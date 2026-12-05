@@ -56,6 +56,8 @@ leverer en verdi.
 Flere buffere opprettes ikke ennå fordi nummereringsmønsteret i API-et ikke er
 kjent.
 
+<!-- ha-marketplace:exclude-start -->
+
 ## Installasjon
 
 ### Marketplace
@@ -72,6 +74,8 @@ repo-URL-en som er oppgitt ovenfor.
 Kopier `custom_components/hargassner_cloud` til Home Assistants
 `custom_components`-mappe, start Home Assistant på nytt og legg til
 integrasjonen fra brukergrensesnittet.
+
+<!-- ha-marketplace:exclude-end -->
 
 ## Konfigurasjon og alternativer
 

@@ -55,6 +55,8 @@ czujnik pokojowy, a API udostępnia wartość.
 Wiele buforów nie jest jeszcze tworzonych, ponieważ nie znamy ich schematu
 numerowania w API.
 
+<!-- ha-marketplace:exclude-start -->
+
 ## Instalacja
 
 ### Marketplace
@@ -70,6 +72,8 @@ korzystając z podanego wyżej adresu repozytorium.
 
 Skopiuj `custom_components/hargassner_cloud` do katalogu `custom_components`,
 uruchom ponownie Home Assistant i dodaj integrację z interfejsu.
+
+<!-- ha-marketplace:exclude-end -->
 
 ## Konfiguracja i opcje
 

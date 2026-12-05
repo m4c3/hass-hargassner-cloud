@@ -57,6 +57,8 @@ conectados y la API proporciona un valor.
 Todavía no se crean varios depósitos de inercia porque no conocemos su esquema
 de numeración en la API.
 
+<!-- ha-marketplace:exclude-start -->
+
 ## Instalación
 
 ### Marketplace
@@ -73,6 +75,8 @@ mediante HACS usando la URL del repositorio indicada arriba.
 Copiar `custom_components/hargassner_cloud` al directorio `custom_components`
 de Home Assistant, reiniciar Home Assistant y añadir la integración desde la
 interfaz.
+
+<!-- ha-marketplace:exclude-end -->
 
 ## Configuración y opciones
 

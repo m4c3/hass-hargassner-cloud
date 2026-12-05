@@ -64,7 +64,7 @@ class FakeSession:
 
 
 def make_client(
-    session: FakeSession, *, secret: str = "secret", client_id: str = "1"
+    session: FakeSession, *, secret: str | None = "secret", client_id: str = "1"
 ) -> HargassnerClient:
     return HargassnerClient(
         session,  # type: ignore[arg-type]
@@ -151,6 +151,37 @@ def test_login_reports_rejected_stored_web_client_credentials() -> None:
 
     with pytest.raises(HargassnerClientCredentialsError):
         run(client.login)
+
+
+@pytest.mark.parametrize("secret", [None, "stored-secret"])
+@pytest.mark.parametrize("status", [200, 401])
+def test_login_supports_password_only_web_client(
+    secret: str | None, status: int
+) -> None:
+    html = '<script type="module" src="/build/assets/app-test.js"></script>'
+    bundle = (
+        'const api={login(a,b){return http.post("/auth/login",{email:a,password:b})}}'
+    )
+    session = FakeSession(
+        posts=[FakeResponse(status, {"access_token": "new-token"})],
+        gets=[FakeResponse(200, text=html), FakeResponse(200, text=bundle)],
+    )
+    client = make_client(session, secret=secret)
+
+    if status == 401:
+        with pytest.raises(HargassnerAuthError):
+            run(client.login)
+    else:
+        run(client.login)
+        assert client._token == "new-token"
+
+    assert client.diagnostics["credential_source"] == "password_only"
+    assert session.post_calls == [
+        (
+            "https://example.test/api/auth/login",
+            {"email": "user@example.test", "password": "password"},
+        )
+    ]
 
 
 def test_login_rediscovers_rotated_credentials() -> None:

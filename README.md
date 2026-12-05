@@ -71,6 +71,8 @@ entities: they are available only through the separate measurement-history API,
 not the more reliable widget response used for regular updates. A direct pellet
 consumption channel was not observed.
 
+<!-- ha-marketplace:exclude-start -->
+
 ## Installation
 
 ### Marketplace
@@ -90,6 +92,8 @@ the repository URL above.
 1. Restart Home Assistant.
 1. Open **Settings → Devices & services → Add integration** and select
    **Hargassner Cloud**.
+
+<!-- ha-marketplace:exclude-end -->
 
 ## Configuration
 
@@ -170,6 +174,8 @@ request phase, outcome, HTTP status, and credential source.
 Before sharing diagnostics, review the generated file because the undocumented
 API may introduce new fields in the future.
 
+<!-- ha-marketplace:exclude-start -->
+
 ## Development
 
 Create a virtual environment and install the development tools:
@@ -194,6 +200,8 @@ mypy custom_components tests
 The test suite covers value conversion, widget lookup, mapping overrides,
 authentication failures, web-client credential rotation, same-endpoint retries,
 and diagnostics redaction.
+
+<!-- ha-marketplace:exclude-end -->
 
 ## Troubleshooting
 
