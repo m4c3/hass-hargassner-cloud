@@ -84,10 +84,12 @@ class HargassnerClient:
 
     async def login(self) -> None:
         """Discover the public web-client credentials and log in."""
-        credentials_discovered = await self._async_refresh_client_credentials()
-        if credentials_discovered:
-            self._diagnostics["credential_source"] = "live_bundle"
-            await self._login_once()
+        login_mode = await self._async_discover_web_login()
+        if login_mode is not None:
+            self._diagnostics["credential_source"] = login_mode
+            await self._login_once(
+                include_client_credentials=login_mode == "live_bundle"
+            )
             return
         if not self._client_secret:
             self._diagnostics["credential_source"] = "unavailable"
@@ -103,7 +105,7 @@ class HargassnerClient:
                 "Stored Hargassner web-client credentials were rejected"
             ) from err
 
-    async def _login_once(self) -> None:
+    async def _login_once(self, *, include_client_credentials: bool = True) -> None:
         """Log in once with the currently configured client credentials."""
         url = f"{self._base}/api/auth/login"
         _LOGGER.debug("Starting Hargassner login")
@@ -111,10 +113,11 @@ class HargassnerClient:
         payload = {
             "email": self._username,
             "password": self._password,
-            "client_secret": self._client_secret,
         }
-        if self._client_id:
-            payload["client_id"] = self._client_id
+        if include_client_credentials:
+            payload["client_secret"] = self._client_secret
+            if self._client_id:
+                payload["client_id"] = self._client_id
 
         _LOGGER.debug("Sending Hargassner login attempt 1")
         try:
@@ -154,8 +157,8 @@ class HargassnerClient:
         self._token = token
         self._record_diagnostic("login", "success", http_status=resp.status)
 
-    async def _async_refresh_client_credentials(self) -> bool:
-        """Extract rotated public client credentials from the live web bundle."""
+    async def _async_discover_web_login(self) -> str | None:
+        """Identify the login payload used by the live web bundle."""
         try:
             async with self._session.get(
                 f"{self._base}/login", timeout=ClientTimeout(total=15)
@@ -165,7 +168,7 @@ class HargassnerClient:
                     self._record_diagnostic(
                         "login_page", "failed", http_status=response.status
                     )
-                    return False
+                    return None
 
             script_match = re.search(
                 r'<script[^>]+src=["\']([^"\']*?/build/assets/app-[^"\']+\.js)["\']',
@@ -185,7 +188,7 @@ class HargassnerClient:
                         "Hargassner Cloud is temporarily unavailable for maintenance"
                     )
                 self._record_diagnostic("login_page", "script_not_found")
-                return False
+                return None
 
             bundle_url = urljoin(f"{self._base}/", script_match.group(1))
             async with self._session.get(
@@ -196,27 +199,42 @@ class HargassnerClient:
                     self._record_diagnostic(
                         "web_bundle", "failed", http_status=response.status
                     )
-                    return False
+                    return None
 
             credentials = self._extract_web_client_credentials(bundle)
             if credentials is None:
+                if self._uses_password_only_login(bundle):
+                    self._record_diagnostic("web_bundle", "success")
+                    return "password_only"
                 self._record_diagnostic("web_bundle", "credential_anchor_not_found")
-                return False
+                return None
             client_id, client_secret = credentials
             if client_id == self._client_id and client_secret == self._client_secret:
                 self._record_diagnostic("web_bundle", "success")
-                return True
+                return "live_bundle"
 
             self._client_id = client_id
             self._client_secret = client_secret
             _LOGGER.info("Updated public Hargassner web-client credentials")
             self._record_diagnostic("web_bundle", "success")
-            return True
+            return "live_bundle"
         except (ClientError, TimeoutError) as err:
             self._record_diagnostic(
                 "client_credentials", "failed", error_type=type(err).__name__
             )
-            return False
+            return None
+
+    @staticmethod
+    def _uses_password_only_login(bundle: str) -> bool:
+        """Recognize the web client's two-field login request."""
+        return bool(
+            re.search(
+                r"""\blogin\(\s*([\w$]+)\s*,\s*([\w$]+)\s*\)\s*\{\s*return\s+"""
+                r"""[\w$]+\.post\(\s*["']/auth/login["']\s*,\s*"""
+                r"""\{\s*email\s*:\s*\1\s*,\s*password\s*:\s*\2\s*\}\s*\)\s*;?\s*\}""",
+                bundle,
+            )
+        )
 
     @staticmethod
     def _extract_web_client_credentials(bundle: str) -> tuple[str, str] | None:

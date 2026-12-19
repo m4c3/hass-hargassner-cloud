@@ -54,6 +54,8 @@ Aktuální pokojová teplota se vytvoří pouze tehdy, když je připojeno pokoj
 Více akumulačních nádrží se zatím nevytváří, protože jejich způsob číslování v
 API nebyl pozorován.
 
+<!-- ha-marketplace:exclude-start -->
+
 ## Instalace
 
 ### Marketplace
@@ -70,6 +72,8 @@ výše uvedené URL repozitáře.
 Zkopírujte `custom_components/hargassner_cloud` do adresáře
 `custom_components`, restartujte Home Assistant a přidejte integraci z
 uživatelského rozhraní.
+
+<!-- ha-marketplace:exclude-end -->
 
 ## Konfigurace a možnosti
 

@@ -76,6 +76,8 @@ noch keine Entitäten: Sie stehen nur über die separate Messwerthistorie zur
 Verfügung, nicht über die zuverlässigere Widget-Antwort der regulären
 Aktualisierung. Ein direkter Kanal für den Pelletverbrauch wurde nicht gefunden.
 
+<!-- ha-marketplace:exclude-start -->
+
 ## Installation
 
 ### Marketplace
@@ -95,6 +97,8 @@ mit der oben genannten Repository-URL installiert werden.
 1. Home Assistant neu starten.
 1. **Einstellungen → Geräte & Dienste → Integration hinzufügen** öffnen und
    **Hargassner Cloud** auswählen.
+
+<!-- ha-marketplace:exclude-end -->
 
 ## Konfiguration
 
@@ -180,6 +184,8 @@ HTTP-Status und die Art der verwendeten Client-Zugangsdaten.
 Bitte die erzeugte Datei trotzdem vor dem Teilen prüfen, da die undokumentierte
 API künftig neue Felder liefern könnte.
 
+<!-- ha-marketplace:exclude-start -->
+
 ## Entwicklung
 
 Eine virtuelle Umgebung erstellen und die Entwicklungswerkzeuge installieren:
@@ -204,6 +210,8 @@ mypy custom_components tests
 Die Tests decken Wertkonvertierung, Widget-Suche, Mapping-Overrides,
 Authentifizierungsfehler, Rotation der Web-Client-Zugangsdaten, erneute Abfragen
 desselben Endpunkts und die Bereinigung von Diagnosedaten ab.
+
+<!-- ha-marketplace:exclude-end -->
 
 ## Fehlerbehebung
 

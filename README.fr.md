@@ -59,6 +59,8 @@ sont raccordées et si l’API fournit une valeur.
 Plusieurs ballons tampons ne sont pas encore pris en charge, car leur schéma de
 numérotation n’a pas encore été observé.
 
+<!-- ha-marketplace:exclude-start -->
+
 ## Installation
 
 ### Marketplace
@@ -75,6 +77,8 @@ installée via HACS avec l’URL du dépôt indiquée ci-dessus.
 Copier `custom_components/hargassner_cloud` dans le répertoire
 `custom_components` de Home Assistant, puis redémarrer Home Assistant et
 ajouter l’intégration depuis l’interface.
+
+<!-- ha-marketplace:exclude-end -->
 
 ## Configuration et options
 
