@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.5.14
 
 - Add cloud connectivity metadata for Marketplace filtering
 
