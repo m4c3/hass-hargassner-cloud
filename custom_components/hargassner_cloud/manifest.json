@@ -8,6 +8,9 @@
     "@m4c3"
   ],
   "config_flow": true,
+  "connectivity": [
+    "cloud"
+  ],
   "documentation": "https://github.com/m4c3/hass-hargassner-cloud",
   "integration_type": "hub",
   "iot_class": "cloud_polling",

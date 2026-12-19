@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- Add cloud connectivity metadata for Marketplace filtering
+
+- Resize the integration icon and logo to meet Home Assistant's brand image requirements
+
 ## 0.5.13
 
 - Support the current Hargassner web login using email and password
